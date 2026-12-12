@@ -1,0 +1,137 @@
+=== REQUIREMENT: QA-3 ===
+
+=== TC01: Export PDF happy‑path for a category with transactions ===
+Covered ACs: AC1, AC2, AC3, AC4
+Preconditions:
+  - User is logged in and on the Dashboard screen.
+  - At least one expense category contains active entries for the selected month.
+  - Deleted entries exist in the same category.
+
+Steps:
+  1. Action: Tap ${ExpenseTrackerButton}
+     Expected: Navigates to the Expense Tracker screen.
+  2. Action: Select month ${MonthYear}
+     Expected: Month picker shows ${MonthYear} as selected.
+  3. Action: Select category ${CategoryName}
+     Expected: Category list highlights ${CategoryName}.
+  4. Action: Verify that the "Export PDF" button is enabled
+     Expected: "Export PDF" button is clickable.
+  5. Action: Tap "Export PDF" button
+     Expected: A progress indicator appears and PDF generation completes within 5 seconds.
+  6. Action: Open the generated PDF from the share dialog
+     Expected: PDF opens in a viewer. Page 1 header contains:
+               - "FinTrack"
+               - "Monthly Expense Report"
+               - "Exported on ${ExportDate}"
+  7. Action: Verify first‑page summary block
+     Expected: Summary title "Summary" is displayed.
+               Total line shows "Total: ${TotalSpent}" matching the sum of all active entries for ${CategoryName} in ${MonthYear}.
+               Transaction count line shows "${TransactionCount} transaction${TransactionCountPlural}" where ${TransactionCountPlural} is "" for 1 and "s" for >1.
+  8. Action: Verify transaction list under heading "Transactions"
+     Expected: All active entries appear in newest‑first order.
+               Each row shows Date, Merchant Name, Note, Amount.
+               Notes that are long wrap onto multiple lines without truncation.
+               No deleted entries are present.
+               Number of rows equals ${TransactionCount}.
+
+=== DATA ===
+  ExpenseTrackerButton = Expense Tracker
+  MonthYear = November 2026
+  CategoryName = Food & Dining
+  ExportDate = 12.12.2026
+  TotalSpent = $425.50
+  TransactionCount = 5
+  TransactionCountPlural = s
+
+------------------------------------------------------------
+
+=== TC02: Multi‑page pagination and row integrity ===
+Covered ACs: AC5
+Preconditions:
+  - User is on the Dashboard screen.
+  - A category ${CategoryName} for month ${MonthYear} contains enough active transactions to require at least three PDF pages.
+
+Steps:
+  1. Action: Navigate to Expense Tracker, select ${MonthYear} and ${CategoryName}
+     Expected: Category detail screen is displayed.
+  2. Action: Tap "Export PDF" button
+     Expected: PDF generation completes and a file named "FinTrack_Report_${CategoryName}_${MonthYear}.pdf" appears in the share dialog.
+  3. Action: Open the generated PDF
+     Expected: PDF viewer displays page 1 with the correct header and "Transactions" heading.
+  4. Action: For each page (1..N) verify header and heading
+     Expected: Every page repeats the header with "FinTrack", "Monthly Expense Report", and export date.
+               Each page shows the "Transactions" heading.
+               Only page 1 contains the "Summary" block.
+  5. Action: Scroll through all pages and record transaction rows
+     Expected: No transaction row is split across a page break.
+               All rows appear exactly once.
+               No row is omitted or duplicated.
+               Total number of rows equals the count of active transactions.
+
+=== DATA ===
+  MonthYear = October 2026
+  CategoryName = Travel Expenses
+
+------------------------------------------------------------
+
+=== TC03: Footer, page numbering and filename validation ===
+Covered ACs: AC6
+Preconditions:
+  - User has generated a PDF for category ${CategoryName} in month ${MonthYear}.
+
+Steps:
+  1. Action: Open the PDF from the device share dialog
+     Expected: PDF viewer displays the document with at least one page.
+  2. Action: Verify footer on each page
+     Expected: Footer contains the disclaimer "This summary is generated locally for personal reference only." and a page counter formatted as "Page X of Y" where X increments per page and Y equals total page count.
+  3. Action: Check the saved filename
+     Expected: Filename matches pattern ${FilenamePattern}.
+               Normalized category part has spaces/special characters replaced by "_", consecutive underscores collapsed, and is truncated to 40 characters.
+               Example: "FinTrack_Report_Food_Dining_${CurrentDate}.pdf"
+
+=== DATA ===
+  CategoryName = Food & Dining
+  CurrentDate = 2026-12-12
+  FilenamePattern = FinTrack_Report_Food_Dining_2026-12-12.pdf
+
+------------------------------------------------------------
+
+=== TC04: Export button disabled and empty‑state message for empty category ===
+Covered ACs: AC7
+Preconditions:
+  - User navigates to a category ${CategoryName} for month ${MonthYear} that has zero active transactions.
+
+Steps:
+  1. Action: Open Expense Tracker, select ${MonthYear} and ${CategoryName}
+     Expected: Category detail screen appears with a list area showing no transactions.
+  2. Action: Verify "Export PDF" button state
+     Expected: "Export PDF" button is disabled (grayed out, not clickable).
+  3. Action: Verify empty‑state message
+     Expected: Message "No expenses recorded for this period." is displayed prominently.
+
+=== DATA ===
+  MonthYear = September 2026
+  CategoryName = Utilities
+
+------------------------------------------------------------
+
+=== TC05: Local generation error handling ===
+Covered ACs: AC8
+Preconditions:
+  - Device storage is insufficient to write a new PDF file.
+
+Steps:
+  1. Action: Navigate to a populated category and tap "Export PDF"
+     Expected: PDF generation attempts and fails within 3 seconds due to storage limitation.
+  2. Action: Observe UI response
+     Expected: An error banner is shown with text "${ErrorBannerText}".
+               No PDF file appears in the share dialog.
+               All existing expense entries remain unchanged.
+
+=== DATA ===
+  ErrorBannerText = UNKNOWN
+
+------------------------------------------------------------
+
+=== OPEN QUESTIONS ===
+  - Exact wording of the error banner shown when PDF generation fails (copy TBD by UX).

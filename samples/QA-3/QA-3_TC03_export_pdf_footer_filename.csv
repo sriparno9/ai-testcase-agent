@@ -1,0 +1,6 @@
+﻿"Action","Data","Expected Result"
+"Open the PDF from the device share dialog","","PDF viewer displays the document with at least one page."
+"Verify footer on each page","","Footer contains the disclaimer ""This summary is generated locally for personal reference only."" and a page counter formatted as ""Page X of Y"" where X increments per page and Y equals total page count."
+"Check the saved filename","","Filename matches pattern ${FilenamePattern}.
+Normalized category part has spaces/special characters replaced by ""_"", consecutive underscores collapsed, and is truncated to 40 characters.
+Example: ""FinTrack_Report_Food_Dining_${CurrentDate}.pdf"""

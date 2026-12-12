@@ -1,0 +1,5 @@
+﻿"Action","Data","Expected Result"
+"Navigate to a populated category and tap ""Export PDF""","","PDF generation attempts and fails within 3 seconds due to storage limitation."
+"Observe UI response","","An error banner is shown with text ""${ErrorBannerText}"".
+No PDF file appears in the share dialog.
+All existing expense entries remain unchanged."

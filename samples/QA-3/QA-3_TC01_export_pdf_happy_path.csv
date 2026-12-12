@@ -1,0 +1,18 @@
+﻿"Action","Data","Expected Result"
+"Tap ${ExpenseTrackerButton}","","Navigates to the Expense Tracker screen."
+"Select month ${MonthYear}","","Month picker shows ${MonthYear} as selected."
+"Select category ${CategoryName}","","Category list highlights ${CategoryName}."
+"Verify that the ""Export PDF"" button is enabled","","""Export PDF"" button is clickable."
+"Tap ""Export PDF"" button","","A progress indicator appears and PDF generation completes within 5 seconds."
+"Open the generated PDF from the share dialog","","PDF opens in a viewer. Page 1 header contains:
+- ""FinTrack""
+- ""Monthly Expense Report""
+- ""Exported on ${ExportDate}"""
+"Verify first‑page summary block","","Summary title ""Summary"" is displayed.
+Total line shows ""Total: ${TotalSpent}"" matching the sum of all active entries for ${CategoryName} in ${MonthYear}.
+Transaction count line shows ""${TransactionCount} transaction${TransactionCountPlural}"" where ${TransactionCountPlural} is """" for 1 and ""s"" for >1."
+"Verify transaction list under heading ""Transactions""","","All active entries appear in newest‑first order.
+Each row shows Date, Merchant Name, Note, Amount.
+Notes that are long wrap onto multiple lines without truncation.
+No deleted entries are present.
+Number of rows equals ${TransactionCount}."

@@ -1,0 +1,4 @@
+﻿"Action","Data","Expected Result"
+"Open Expense Tracker, select ${MonthYear} and ${CategoryName}","","Category detail screen appears with a list area showing no transactions."
+"Verify ""Export PDF"" button state","","""Export PDF"" button is disabled (grayed out, not clickable)."
+"Verify empty‑state message","","Message ""No expenses recorded for this period."" is displayed prominently."

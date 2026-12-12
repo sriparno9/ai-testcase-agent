@@ -1,0 +1,11 @@
+﻿"Action","Data","Expected Result"
+"Navigate to Expense Tracker, select ${MonthYear} and ${CategoryName}","","Category detail screen is displayed."
+"Tap ""Export PDF"" button","","PDF generation completes and a file named ""FinTrack_Report_${CategoryName}_${MonthYear}.pdf"" appears in the share dialog."
+"Open the generated PDF","","PDF viewer displays page 1 with the correct header and ""Transactions"" heading."
+"For each page (1..N) verify header and heading","","Every page repeats the header with ""FinTrack"", ""Monthly Expense Report"", and export date.
+Each page shows the ""Transactions"" heading.
+Only page 1 contains the ""Summary"" block."
+"Scroll through all pages and record transaction rows","","No transaction row is split across a page break.
+All rows appear exactly once.
+No row is omitted or duplicated.
+Total number of rows equals the count of active transactions."

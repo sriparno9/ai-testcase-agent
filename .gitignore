@@ -1,0 +1,21 @@
+# Build & Maven
+target/
+*.jar
+!**/src/main/**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Secrets & local configs
+.env
+*.env
+
+# Local generated runs (committed examples live in samples/)
+output/
+*.log
+
+# OS clutter
+.DS_Store
+Thumbs.db
